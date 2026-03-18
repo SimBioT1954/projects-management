@@ -7,53 +7,51 @@ This file provides high-level project overview for AI agents. Helps agents under
 
 ## Project Overview
 
-**Name:** [Project Name]
+**Name:** Projects Management
 
-**Description:** [One-line description of what this project does]
+**Description:** Unified repository-workspace ("second brain") for managing all businesses, education, and personal development — a single source of truth accessible for AI analysis.
 
-[Optional: 1-2 additional sentences with key context]
+This is a knowledge base and operational control center, not a software application. It stores structured information about multiple IT businesses, personal development goals, education progress, metrics, economics, infrastructure details, and team composition. AI agents can analyze, summarize, and provide insights across all projects.
 
 ---
 
 ## Target Audience
 
-**Primary users:** [Who uses this - e.g., "Developers building CLI tools", "Small business owners"]
+**Primary users:** Repository owner (entrepreneur/CEO) and business partners/co-founders with full access.
 
-**Use case:** [Why they need it - e.g., "Need to automate deployment workflows", "Want to track inventory without complex software"]
+**Use case:** Centralized management of multiple IT businesses and personal growth initiatives. Need a single place to track everything — from server architecture to unit economics to personal goals — that AI can analyze and help make decisions.
 
 ---
 
 ## Core Problem
 
-[What pain point are we solving? 2-3 sentences describing the problem this project addresses]
-
-[Example format: "Currently users have to [manual process]. This is slow/error-prone/expensive because [reason]. We solve this by [solution approach]."]
+Managing multiple IT businesses simultaneously means critical information is scattered across heads, chats, spreadsheets, and various tools. There is no single source of truth that gives a complete picture of how each business operates, what the risks are, what the metrics show, and where attention is needed. This repository solves it by digitizing everything into a structured, AI-readable format that enables analysis, delegation, and conscious scaling.
 
 ---
 
 ## Key Features
 
-[List 3-5 core capabilities - only the most important ones. Details belong in project backlog.]
+- **Full Business Profiles** — Complete description of each business from A to Z: how it works, team, architecture, servers, risks, JTBD, credentials
+- **Live Metrics & Analytics** — Python scripts connected to real PostgreSQL/ClickHouse databases, generating up-to-date reports and dashboards
+- **Unit Economics & Financials** — Revenue, costs, unit economics per business, tracked and calculated from real data
+- **Personal Development Tracking** — Goals, education progress (courses, business club "Прорыв"), declarations, knowledge base with notes and insights
+- **Modular Architecture** — Each business is a self-contained directory, ready to be split into a separate repository and handed to a team
 
-- **[Feature 1 name]** - [What it does in 1 sentence]
-- **[Feature 2 name]** - [What it does in 1 sentence]
-- **[Feature 3 name]** - [What it does in 1 sentence]
-- **[Feature 4 name]** - [What it does in 1 sentence]
-- **[Feature 5 name]** - [What it does in 1 sentence]
+### MVP Scope
 
-<!--
-Feature backlog, detailed roadmap, and development phases live in the project backlog
-(see CLAUDE.md for backlog path), not here. This file is a stable overview.
--->
+**High priority (fill first):**
+- Chatus.org — full profile + analytics scripts (PostgreSQL + ClickHouse)
+- CloudHit — full profile + MVP tracking
+
+**Low priority (structure + basic info):**
+- Robochat — structure created, filled gradually
+- Citadello.io — structure created, filled gradually
 
 ---
 
 ## Out of Scope
 
-[What we explicitly DON'T do - helps agents avoid scope creep]
-
-- [Thing 1 we don't support - e.g., "No mobile app version"]
-- [Thing 2 we don't support - e.g., "No multi-tenant support"]
-- [Thing 3 we don't support - e.g., "No real-time collaboration features"]
-
-<!-- Add more items as needed -->
+- Automated Telegram chat parsing (future feature)
+- Web UI or dashboard application — all interaction through files and AI agents
+- Real-time monitoring or alerting systems
+- Mobile access or apps

@@ -1,112 +1,68 @@
 # Patterns & Conventions
 
 Coding conventions, development workflow, and project-specific practices.
-For universal coding standards, see `~/.claude/skills/code-writing/references/universal-patterns.md`.
 
 ---
 
 ## Project-Specific Code Patterns
 
-<!--
-ADD PROJECT-SPECIFIC PATTERNS HERE:
+### Markdown Conventions
 
-1. Framework conventions (React hooks, Django patterns, FastAPI dependencies, etc.)
-2. Domain naming (Order/Cart/Product vs Purchase/Basket/Item)
-3. External integration patterns (Stripe webhooks, API retry logic, etc.)
-4. Database patterns (transactions, query optimization, caching)
+- All business documentation follows a consistent structure per `businesses/<name>/` directory
+- Credentials files use a standardized format with connection strings, usernames, and access details
+- Metrics SQL files include a header comment with description, target database, and expected output
 
-Only add patterns SPECIFIC to this project. Don't add generic advice.
-Empty section is fine for simple projects.
--->
+### Python Scripts
+
+- Analytics scripts live in `scripts/analytics/` and read config from `scripts/config/`
+- Scripts output Markdown tables or CSV — no custom formats
+- All DB connections are read-only
 
 ---
 
 ## Git Workflow
 
-<!--
-SCALING HINT: If this section grows beyond ~80 lines, extract to references/git-workflow.md.
--->
-
 ### Branch Structure
 
-- **`main`** - Production-ready code (protected). Only merge from `dev` after full testing. Triggers production deployment.
-- **`dev`** - Active development. Integration branch for all work. Triggers staging deployment.
-- **`feature/XXX-name`** - For complex features (optional). Created from `dev`, merged back via PR, deleted after merge.
+- **`main`** — Stable, reviewed content. Protected branch. Represents the current verified state of all documentation and scripts.
+- **`dev`** — Active work branch. New content, updates, and script changes go here first.
+- **`feature/XXX-name`** — For large additions (e.g., filling out an entire business profile, new analytics pipeline).
 
 ### Branch Decision Criteria
 
-**Direct to `dev`:** Bug fixes, single file changes, simple improvements, docs, config changes, no breaking changes.
+**Direct to `dev`:** Small updates to existing docs, fixing typos, updating metrics data, adding notes, minor script fixes.
 
-**Feature branch:** New features, multiple files affected, breaking changes, new dependencies, external integrations, DB schema changes, architecture changes.
-
-Rule of thumb: If unsure → use feature branch (safer).
+**Feature branch:** Adding a new business profile from scratch, building a new analytics pipeline, restructuring directories, any change touching multiple businesses.
 
 ### Testing Requirements
 
-- **On commit:** Code changed → Unit + Integration tests. Docs only → Skip tests.
-- **On merge to dev:** Unit + Integration (auto). E2E (optional).
-- **On merge to main:** Unit + Integration (auto). E2E (strongly recommended).
+- **On commit:** Python scripts must run without errors. SQL queries must be syntactically valid.
+- **On merge to dev:** Scripts tested against dev/staging databases where available.
+- **On merge to main:** All scripts verified, documentation reviewed for accuracy.
 
 ### Security & Quality Gates
 
-- **Pre-commit:** Gitleaks scans for secrets (API keys, tokens, credentials). Commit blocked if detected.
-- **Pre-push:** Code review agent validates changes. All checks must pass.
+- **Pre-commit:** Gitleaks scans for accidentally committed secrets outside of designated `credentials.md` files. Commit blocked if detected in wrong locations.
+- **Credentials handling:** All sensitive data lives exclusively in `businesses/<name>/credentials.md` and `scripts/config/` files. These paths are tracked in git (private repo) but monitored by gitleaks patterns.
 
 ---
 
 ## Testing & Verification
 
-<!--
-SCALING HINT: If this section grows beyond ~60 lines, extract to references/testing.md.
-This section stores proven verification approaches discovered during development.
-Generic testing methodology lives in ~/.claude/skills/test-master/.
--->
-
 ### Test Infrastructure
 
-[How to run tests: framework, runner, test DB setup, environment requirements.]
+Python scripts are tested by running them with `--dry-run` flag against real databases to verify connectivity and query validity without writing output.
 
 ### Agent Verification Methods
 
-[Proven methods for agent to verify features. Updated as new methods are discovered.]
-
-<!-- Example:
-### Telegram Bot
-**Method:** Telegram MCP
-**Setup:** Bot must be running, test user configured
-**Discovered:** 2026-01-15, during messaging feature
--->
+Agents verify documentation by cross-referencing `credentials.md` connection strings with actual database connectivity, and checking that SQL queries in `metrics/` execute successfully.
 
 ### User Verification Methods
 
-[Methods that require user involvement.]
-
-<!-- Example:
-### Visual UI Check
-**What to check:** Layout renders correctly on mobile
-**How:** Open on phone, verify responsive layout
-**Why agent can't:** No visual rendering capability
--->
+Owner reviews business descriptions, economics, and risk assessments for accuracy — these contain subjective judgments that agents cannot verify.
 
 ---
 
 ## Business Rules
 
-<!--
-SCALING HINT: If this section grows beyond ~60 lines, extract to references/business-rules.md.
-DELETE THIS SECTION if project has no complex domain logic (simple CRUD, CLI tool, utility).
-
-Use for: multi-step workflows, state machines, calculation formulas, domain constraints.
--->
-
-<!-- Example:
-### Order Lifecycle
-pending → paid → shipped → delivered
-- Cancel: only if pending or paid
-- Refund: full if pending, partial if paid, none after shipped
-
-### Pricing
-final_price = (subtotal - discount) * (1 + tax_rate) + shipping
-- Discount applies BEFORE tax
-- Free shipping if subtotal > $50
--->
+Business rules are specific to each project and documented in `businesses/<name>/overview.md` under the JTBD and business model sections.

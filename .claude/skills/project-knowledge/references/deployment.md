@@ -7,23 +7,19 @@ Deployment process, infrastructure, and production operations for AI agents.
 
 ## Deployment Platform
 
-**Platform:** [Where it deploys - e.g., "Vercel" / "Railway" / "AWS EC2" / "VPS"]
+**Platform:** GitHub (private repository) + local execution of analytics scripts
 
-**Type:** [e.g., "Serverless" / "Container (Docker)" / "Static hosting" / "Browser extension"]
+**Type:** Knowledge base repository — no traditional deployment. Scripts run locally or via GitHub Actions.
 
-**Why this platform:** [One reason - e.g., "Free tier covers our needs" / "Need full server control"]
+**Why this platform:** Git provides version control, collaboration via PRs, and history tracking. GitHub Actions can automate periodic analytics updates.
 
 ---
 
 ## Access Information
 
-**SSH Access:**
-- Production: `ssh user@server-ip` [e.g., `ssh root@123.45.67.89`]
-- Staging: [if applicable]
+**Repository:** `github.com/SimBioT1954/projects-management` (private)
 
-> If not configured, agent will request: server address, username, and port.
-
-**Credentials location:** [e.g., "GitHub Actions secrets" / "1Password vault"]
+**Credentials location:** Stored directly in repository files (`businesses/<name>/credentials.md` and `scripts/config/`). Repository is private with access limited to owner and trusted partners.
 
 ---
 
@@ -31,81 +27,71 @@ Deployment process, infrastructure, and production operations for AI agents.
 
 **See:** [.env.example](../../.env.example) in project root
 
-[List all required environment variables with their purpose - NO VALUES]
-
-<!-- Keep .env.example updated. Comment each variable's purpose in that file. -->
+Required variables for analytics scripts:
+- `CHATUS_PG_DSN` — PostgreSQL connection string for Chatus
+- `CHATUS_CH_DSN` — ClickHouse connection string for Chatus analytics
+- `CLOUDHIT_PG_DSN` — PostgreSQL connection string for CloudHit
+- `ROBOCHAT_PG_DSN` — PostgreSQL connection string for Robochat
+- `CITADELLO_PG_DSN` — PostgreSQL connection string for Citadello
+- `S3_ACCESS_KEY` — Yandex Cloud S3 access key
+- `S3_SECRET_KEY` — Yandex Cloud S3 secret key
 
 ---
 
 ## Deployment Triggers
 
-**Production:** [e.g., "Auto-deploy on push to `main` after tests pass"]
+**Production (main):** Manual merge from `dev` after review. No automated deployment — content becomes the "current truth."
 
-**Staging:** [e.g., "Auto-deploy on push to `dev`"]
-
-**Preview:** [e.g., "Auto-deploy for every PR" / "Not configured"]
+**Analytics updates (hybrid):** Baseline metrics will be refreshed automatically via GitHub Actions on a cron schedule. For real-time data, scripts can be run manually on demand — they connect directly to databases and return fresh results without caching. GitHub Actions workflow is not yet implemented — will be set up when analytics scripts are ready.
 
 ---
 
 ## Pre-Deploy Checklist
 
-[Only critical manual steps - if fully automated, write "Fully automated via CI"]
-
-- [ ] [e.g., "Run `npm run migrate:prod` if schema changed"]
-- [ ] [e.g., "Verify env vars set in platform dashboard"]
+- [ ] All credentials in `credentials.md` files are valid and connections tested
+- [ ] Python scripts execute without errors (`--dry-run`)
+- [ ] No secrets leaked outside designated credential files (gitleaks check)
 
 ---
 
 ## Rollback Procedure
 
-**Platform rollback:** [e.g., "Vercel: 'Redeploy' on previous deployment" / "VPS: `git checkout <prev-commit>`"]
+**Platform rollback:** `git revert` or `git checkout <prev-commit>` — standard git operations.
 
-**Manual steps if needed:** [e.g., "If DB migration broke: run rollback SQL from /migrations/rollbacks/"]
-
-**Approximate time:** [e.g., "~2 minutes" / "~10 minutes with DB rollback"]
+**Approximate time:** Instant — this is a documentation repository.
 
 ---
 
 ## Environments
 
-**Production:** [URL] - Deploys from `main` branch
+**Production:** `main` branch — verified, stable documentation and scripts
 
-**Staging:** [URL] - Deploys from `dev` branch
-
-<!-- If single environment, only list Production -->
+**Development:** `dev` branch — work in progress, draft content
 
 ---
 
 ## Monitoring & Observability
 
-<!--
-SCALING HINT: If this section grows beyond ~80 lines, extract to references/monitoring.md.
-If no monitoring configured, write: "Logs output to stdout only. No error tracking configured."
--->
-
 ### Logging
 
-**Where:** [e.g., "stdout (Docker logs)" / "CloudWatch" / "Local files"]
-**Format:** [e.g., "JSON structured" / "Plain text" / "Default framework logging"]
+**Where:** Script execution logs output to stdout. GitHub Actions logs available in Actions tab.
+**Format:** Plain text with timestamps.
 
 ### Error Tracking
 
-**Tool:** [e.g., "Sentry" / "Rollbar" / "None"]
-**Config:** [e.g., "SENTRY_DSN in .env" / "Not configured"]
+**Tool:** None — scripts are run manually or via CI. Errors are visible in console output or GitHub Actions logs.
 
 ### Health Checks
 
-**Endpoint:** [e.g., "GET /health" / "None"]
-**Checks:** [e.g., "DB connectivity, external API status" / "N/A"]
-
-<!-- Optional sections below — delete if not applicable -->
+**Endpoint:** N/A — not a web service.
+**Checks:** Analytics scripts include connection health checks to verify database accessibility.
 
 ### Metrics
 
-**Analytics:** [e.g., "Google Analytics" / "Vercel Analytics" / "None"]
-**Key metrics:** [e.g., "API response time, error rate" / "N/A"]
+**Analytics:** Business metrics are pulled from project databases and stored as Markdown/CSV in `businesses/<name>/metrics/`.
+**Key metrics:** Revenue, costs, unit economics, user counts — specific to each business.
 
 ### Alerts
 
-**Tool:** [e.g., "Sentry email alerts" / "PagerDuty" / "None"]
-**Rules:** [e.g., "Error rate > 5%" / "N/A"]
+**Tool:** Not yet configured.
+**Future:** GitHub Actions can notify on failed analytics runs via Telegram or email.

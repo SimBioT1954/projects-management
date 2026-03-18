@@ -1,6 +1,6 @@
-# Project: [PROJECT NAME]
+# Project: Projects Management
 
-> **[ONE SENTENCE - WHAT THIS PROJECT IS ABOUT]**
+> **Unified repository-workspace for managing all businesses, education, and personal development — a single source of truth accessible for AI analysis.**
 
 ---
 
