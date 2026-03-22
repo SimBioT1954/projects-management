@@ -6,3 +6,9 @@
 - Daily routines should support consistency without micromanagement.
 - Treat `Proryv` as a separate responsibility area with execution discipline.
 - Keeps businesses in a separate top-level `businesses/` tree; each business should have its own folder and later may become a sub-repo.
+- Chatus.org is being fully handed over to the user's brother Nikita; user remains a technical/helper and occasional strategic contributor, not the operator.
+- Robochat is frozen and currently used only as a payment storefront for Chatus.
+- `Natali` and `Natalya` are different contacts: Natali handles Simba boarding; Natalya is the lawyer/contact tied to the commercial property bought from Igor.
+- Igor is no longer an active operational contact; the target state is to hand full responsibility for the commercial property to a personal assistant.
+- Contact files should be pure people registries without embedded tasks or next-step fields.
+- Monthly income is at least 7M RUB; budgeting should optimize for aggressive investment into self, work, team, and development as a growth lever.
