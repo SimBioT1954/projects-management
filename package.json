@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "qmd": "./bin/qmd",
+    "qmd:init": "./bin/qmd-init",
+    "qmd:bootstrap": "./bin/qmd-bootstrap",
+    "qmd:doctor": "./bin/qmd-doctor",
+    "qmd:status": "./bin/qmd status",
+    "qmd:update": "./bin/qmd update",
+    "qmd:search": "./bin/qmd search",
+    "qmd:query": "./bin/qmd query",
+    "qmd:get": "./bin/qmd get",
+    "qmd:embed": "./bin/qmd embed"
+  },
+  "devDependencies": {
+    "@tobilu/qmd": "^2.0.1"
+  }
+}

@@ -14,3 +14,6 @@
 - Monthly income is at least 7M RUB; budgeting should optimize for aggressive investment into self, work, team, and development as a growth lever.
 - User defines the entrepreneur role narrowly: choose where to focus, place strong people in key roles, and maintain the bar for product, speed, and truth.
 - Added business Rovon.io: a partner network for websites built around an anonymous chat web widget, with future additional offers.
+- When new durable facts appear, update the local knowledge base proactively and use it as the working source of truth in later turns.
+- For repo architecture, user wants one direct, standardized knowledge system with no duplicated AI context layers; prefer `AGENTS.md` as the canonical instruction source.
+- For repo tooling, prefer commands that are idempotent and safe by default, especially around indexing, bootstrap, and maintenance flows.

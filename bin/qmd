@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+INDEX_NAME="${QMD_INDEX_NAME:-projects-management}"
+QMD_BIN="$ROOT_DIR/node_modules/.bin/qmd"
+CACHE_DIR="${QMD_CACHE_DIR:-$HOME/.cache/qmd}"
+LOCK_FILE="$CACHE_DIR/${INDEX_NAME}.lock"
+LOCK_TIMEOUT_SECONDS="${QMD_LOCK_TIMEOUT_SECONDS:-120}"
+
+if [[ ! -x "$QMD_BIN" ]]; then
+  echo "qmd is not installed. Run: npm install" >&2
+  exit 1
+fi
+
+mkdir -p "$CACHE_DIR"
+
+exec 9>"$LOCK_FILE"
+if ! flock -w "$LOCK_TIMEOUT_SECONDS" 9; then
+  echo "qmd lock timeout after ${LOCK_TIMEOUT_SECONDS}s for index '$INDEX_NAME'. Retry after the current qmd command finishes." >&2
+  exit 1
+fi
+
+exec "$QMD_BIN" --index "$INDEX_NAME" "$@"

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+QMD="$ROOT_DIR/bin/qmd"
+
+# shellcheck source=/apps/home/bin/qmd-lib.sh
+source "$ROOT_DIR/bin/qmd-lib.sh"
+
+cd "$ROOT_DIR"
+
+if [[ ! -x "$ROOT_DIR/node_modules/.bin/qmd" ]]; then
+  echo "FAIL: qmd is not installed. Run: npm install" >&2
+  exit 1
+fi
+
+if ! qmd_collection_exists "$QMD"; then
+  echo "FAIL: qmd collection 'repo' is missing. Run: npm run qmd:init" >&2
+  exit 1
+fi
+
+STATUS="$(qmd_status_text "$QMD")"
+echo "$STATUS"
+
+PENDING="$(qmd_pending_embeddings "$STATUS")"
+VECTORS="$(qmd_vectors_embedded "$STATUS")"
+
+if [[ "$PENDING" -eq 0 && "$VECTORS" -gt 0 ]]; then
+  echo "OK: embeddings are ready."
+else
+  echo "FAIL: embeddings are not fully ready. Run: npm run qmd:bootstrap" >&2
+  exit 1
+fi

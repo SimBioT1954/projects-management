@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+QMD="$ROOT_DIR/bin/qmd"
+
+# shellcheck source=/apps/home/bin/qmd-lib.sh
+source "$ROOT_DIR/bin/qmd-lib.sh"
+
+cd "$ROOT_DIR"
+
+"$ROOT_DIR/bin/qmd-init"
+
+STATUS="$(qmd_status_text "$QMD")"
+PENDING="$(qmd_pending_embeddings "$STATUS")"
+
+if [[ "$PENDING" -gt 0 ]]; then
+  "$QMD" embed
+  STATUS="$(qmd_status_text "$QMD")"
+  PENDING="$(qmd_pending_embeddings "$STATUS")"
+fi
+
+if [[ "$PENDING" -gt 0 ]]; then
+  echo "QMD bootstrap incomplete: $PENDING embeddings are still pending." >&2
+  exit 1
+fi
+
+echo "QMD bootstrap complete."
+echo "Hybrid and semantic search are ready."

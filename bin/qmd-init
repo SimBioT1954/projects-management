@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+QMD="$ROOT_DIR/bin/qmd"
+
+# shellcheck source=/apps/home/bin/qmd-lib.sh
+source "$ROOT_DIR/bin/qmd-lib.sh"
+
+cd "$ROOT_DIR"
+
+if ! qmd_collection_exists "$QMD"; then
+  "$QMD" collection add . --name repo --mask "**/*.md"
+fi
+
+"$QMD" update
+
+"$QMD" context add / "Unified markdown knowledge base for businesses, personal planning, and durable memory."
+"$QMD" context add qmd://repo/businesses "Business portfolio, company context, and business-specific notes."
+"$QMD" context add qmd://repo/personal "Personal operating system: life areas, projects, routines, assets, and budgets."
+"$QMD" context add qmd://repo/memory "Durable dated memory captured from conversations with the user."
+"$QMD" context add qmd://repo/AGENTS.md "Canonical repo-level instructions for any AI agent or human maintaining this repository."
+"$QMD" context add qmd://repo/README.md "Owner-facing overview of the repository and the standard qmd workflow."
+
+echo "QMD is ready for this repository."
+echo "Use ./bin/qmd search \"term\" or ./bin/qmd query \"question\"."
