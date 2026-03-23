@@ -12,3 +12,5 @@
 - Igor is no longer an active operational contact; the target state is to hand full responsibility for the commercial property to a personal assistant.
 - Contact files should be pure people registries without embedded tasks or next-step fields.
 - Monthly income is at least 7M RUB; budgeting should optimize for aggressive investment into self, work, team, and development as a growth lever.
+- User defines the entrepreneur role narrowly: choose where to focus, place strong people in key roles, and maintain the bar for product, speed, and truth.
+- Added business Rovon.io: a partner network for websites built around an anonymous chat web widget, with future additional offers.
