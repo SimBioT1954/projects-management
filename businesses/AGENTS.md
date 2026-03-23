@@ -18,5 +18,5 @@ These instructions apply to everything under `businesses/`.
 - `chatus/` -> main income source; operational control is being handed to Nikita.
 - `cloudhit/` -> voice-call automation startup on the way to MVP.
 - `robochat/` -> frozen; used as a payment storefront for Chatus.
-- `citadello/` -> online store builder.
+- `citadello/` -> online store builder; decided to close from 2026-03-24.
 - `rovon/` -> partner network for websites with an anonymous chat widget and future offers.
