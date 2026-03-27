@@ -20,3 +20,4 @@ These instructions apply to everything under `businesses/`.
 - `robochat/` -> frozen; used as a payment storefront for Chatus.
 - `citadello/` -> online store builder; decided to close from 2026-03-24.
 - `rovon/` -> partner network for websites with an anonymous chat widget and future offers.
+- `rents/` -> income-producing real-estate context; current known object is the commercial property at `ул. Татьяны Макаровой, 3` in Moscow.

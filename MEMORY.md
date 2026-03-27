@@ -17,3 +17,4 @@
 - When new durable facts appear, update the local knowledge base proactively and use it as the working source of truth in later turns.
 - For repo architecture, user wants one direct, standardized knowledge system with no duplicated AI context layers; prefer `AGENTS.md` as the canonical instruction source.
 - For repo tooling, prefer commands that are idempotent and safe by default, especially around indexing, bootstrap, and maintenance flows.
+- Critical facts from uploaded spreadsheets and documents should be normalized into canonical Markdown files and reindexed with `qmd` so Codex or Claude can see the context without asking again.
