@@ -1,0 +1,16 @@
+[Unit]
+Description=Projects Management Web
+After=network.target
+
+[Service]
+Type=simple
+User=simbiot
+WorkingDirectory=/apps/home
+# Put AGENT_PROXY_URL / AGENT_*_PROXY in the env file if Codex/Claude should use your local VLESS proxy.
+EnvironmentFile=/etc/projects-management-web.env
+ExecStart=/home/simbiot/.bun/bin/bun web/server.ts
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

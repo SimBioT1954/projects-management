@@ -1,0 +1,13 @@
+[Unit]
+Description=Projects Management VLESS Proxy (sing-box)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/sing-box run -c %h/.config/projects-management-web/sing-box-vless.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

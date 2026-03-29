@@ -19,3 +19,4 @@
 - For repo tooling, prefer commands that are idempotent and safe by default, especially around indexing, bootstrap, and maintenance flows.
 - Critical facts from uploaded spreadsheets and documents should be normalized into canonical Markdown files and reindexed with `qmd` so Codex or Claude can see the context without asking again.
 - Claude should receive the same canonical repo context automatically via `CLAUDE.md`, pointing back to `AGENTS.md`, scoped rules, and `qmd`-retrievable Markdown sources.
+- For this repository, user wants a minimal Bun-based web layer for phone/desktop access that works against the real git repo, supports Codex and Claude CLI sessions, keeps qmd available, and allows both manual push and auto-push modes.

@@ -40,6 +40,10 @@ Thumbs.db
 # Logs
 *.log
 logs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+/.web-state/
 
 # Test coverage
 coverage/
@@ -50,3 +54,4 @@ htmlcov/
 tmp/
 temp/
 *.tmp
+web/.env

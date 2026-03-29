@@ -1,5 +1,6 @@
 {
   "private": true,
+  "packageManager": "bun@1.3.7",
   "scripts": {
     "qmd": "./bin/qmd",
     "qmd:init": "./bin/qmd-init",
@@ -10,7 +11,15 @@
     "qmd:search": "./bin/qmd search",
     "qmd:query": "./bin/qmd query",
     "qmd:get": "./bin/qmd get",
-    "qmd:embed": "./bin/qmd embed"
+    "qmd:embed": "./bin/qmd embed",
+    "web:dev": "bun --watch web/server.ts",
+    "web:start": "bun web/server.ts",
+    "web:vless:install": "bash web/scripts/install-sing-box.sh",
+    "web:vless:render": "bun web/scripts/render-sing-box-config.ts"
+  },
+  "dependencies": {
+    "hono": "^4.12.8",
+    "jose": "^6.2.2"
   },
   "devDependencies": {
     "@tobilu/qmd": "^2.0.1"
